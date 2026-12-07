@@ -65,6 +65,40 @@ const slides = [
   },
 ];
 
+const faqs = [
+  {
+    q: 'Mi a különbség a sportpszichológus és a sport mentáltréner között?',
+    a: 'A sportpszichológus pszichológus végzettségű szakember, aki lelki zavarokkal, klinikai problémákkal is foglalkozhat. Sport mentáltrénerként és coachként a teljesítmény mentális oldalán dolgozom: versenydrukk, önbizalom, fókusz, motiváció, célkitűzés. Ha olyan elakadást látok, ami pszichológus szakértelmét igényli, ezt jelzem, és segítek a megfelelő szakember felé.',
+    link: { href: '/blog/sportpszichologus-vagy-mentaltrener', label: 'Részletesen: sportpszichológus vagy mentáltréner?' },
+  },
+  {
+    q: 'Ingyenes az első konzultáció?',
+    a: 'Igen. Az első alkalom egy 45–50 perces ingyenes beszélgetés, ahol elmondod, miben kéred a segítségemet, és közösen eldöntjük, hány alkalomra lehet szükség. Ezután döntheted el, hogy szeretnél-e velem dolgozni.',
+  },
+  {
+    q: 'Hol zajlanak az alkalmak? Lehet online is?',
+    a: 'Személyesen Győrben vagy Budapesten, illetve online, így az ország bármely pontjáról – sőt külföldről is – dolgozhatunk együtt. A legtöbb mentális készség online is eredményesen fejleszthető.',
+  },
+  {
+    q: 'Milyen sportágak sportolóival dolgozol?',
+    a: 'Egyéni és csapatsportolókkal egyaránt – többek között labdarúgókkal, karatésokkal, vívókkal és testépítőkkel. A mentális készségek (fókusz, önbeszéd, rutin, stresszkezelés) sportágtól függetlenül fejleszthetők, a gyakorlatokat pedig mindig az adott sportághoz igazítjuk.',
+  },
+  {
+    q: 'Utánpótláskorú, kamasz sportolókkal is foglalkozol?',
+    a: 'Igen, utánpótláskorú sportolókkal rendszeresen dolgozom egyénileg és csapatban is. A sportszülőket külön is támogatom – például a Győrújfalu SE Szülői Műhelyén –, mert a gyerek fejlődésében az ő szerepük is meghatározó.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
 const cases = [
   { n: 1, img: imgNemSportolo, alt: 'Szabadtéri edzést végző nő', title: 'Nem sportolói életmóddal vagy témával' },
   { n: 2, img: imgSportszulo, alt: 'Meditáló nő jógaszőnyegen', title: 'Sportszülőként segítségre van szükséged?', slide: 1 },
@@ -77,6 +111,7 @@ const cases = [
   title="Sport mentáltréner Győr, Budapest, online | MINDFORGE"
   description="Sport mentáltréning és coaching sportolóknak, sportszülőknek, edzőknek és csapatoknak – Seregély Edit, Győr, Budapest és online. Ingyenes első konzultáció."
   header="overlay"
+  jsonLd={faqLd}
 >
   <!-- HERO -->
   <section class="hero">
@@ -218,6 +253,38 @@ const cases = [
       <li>Hetente vagy kéthetente találkozunk, előre egyeztetett időpontban.</li>
       <li>A találkozások személyesen Győrben vagy Budapesten, esetleg online módon is történhetnek.</li>
     </ul>
+  </section>
+
+  <!-- SPORT MENTÁLTRÉNING – kulcsszavas tartalmi blokk + GYIK -->
+  <section class="topics" data-header-theme="light" aria-labelledby="topics-title">
+    <div class="topics__head">
+      <h2 id="topics-title">Sport mentáltréning Győrben, Budapesten és online</h2>
+    </div>
+    <div class="topics__body reveal">
+      <p>A sport mentáltréning a felkészülés „láthatatlan” része: azoknak a gondolkodási és érzelmi készségeknek a tudatos edzése, amelyek eldöntik, hogy a sok edzés eredménye a verseny napján is megmutatkozik-e. A mentális erő nem adottság, hanem fejleszthető – ugyanúgy, mint az erő vagy az állóképesség.</p>
+      <h3>Miben segít a mentáltréning?</h3>
+      <ul class="topics__list">
+        <li><strong>Versenydrukk és lámpaláz:</strong> hogyan legyen az izgalomból energia, ne bénultság. <a href="/blog/versenydrukk-lampalaz-sportban">Gyakorlati technikák a versenydrukk ellen</a></li>
+        <li><strong>Fókusz és koncentráció:</strong> jelen lenni a pályán, kizárni a zajt. <a href="/blog/mentalis-pillerek-1-resz-a-fokusz-ereje">A fókusz ereje</a></li>
+        <li><strong>Önbizalom és önbeszéd:</strong> mit mondasz magadnak, amikor senki sem hallja? <a href="/blog/mentalis-pillerek-2-a-belso-hang">A belső hang</a></li>
+        <li><strong>Hibázás és kudarc után:</strong> hogyan lesz a hibából információ és fejlődés. <a href="/blog/mentalis-pillerek-3-nincs-fejlodes-hiba-nelkul">Nincs fejlődés hiba nélkül</a></li>
+        <li><strong>Verseny előtti rutin:</strong> saját rituálé, ami biztonságot ad. <a href="/blog/mentalis-pillerek-5-a-rutin-biztonsaga">A rutin biztonsága</a></li>
+        <li><strong>Motiváció, célkitűzés, sérülés utáni visszatérés</strong> – és az élsport utáni élet tudatos felépítése.</li>
+        <li><strong>Csapatcoaching:</strong> kommunikáció, csapatkohézió, közös célok sportcsapatoknak és edzői stáboknak.</li>
+        <li><strong>Sportszülőknek:</strong> hogyan támogasd a gyerekedet a pálya szélén és a hazafelé úton. <a href="/blog/szuloi-muhely-masodszor">Szülői Műhely</a></li>
+      </ul>
+    </div>
+
+    <div class="topics__faq">
+      <h2 id="home-faq-title">Gyakori kérdések a mentáltréningről</h2>
+      {faqs.map((f) => (
+        <details class="qa">
+          <summary><h3>{f.q}</h3></summary>
+          <p>{f.a}</p>
+          {f.link && <p><a href={f.link.href}>{f.link.label} →</a></p>}
+        </details>
+      ))}
+    </div>
   </section>
 
   <ContactForm />

@@ -28,10 +28,22 @@ const fixUrl = (url, isLink) => {
   return out + (query ? '?' + query : '') + (hash ? '#' + hash : '');
 };
 
+// A CMS-ben írt posztok gyakran ### (H3) alcímmel indulnak, így a H1 után kimarad a
+// H2 szint. Ha a poszt szövegében (.prose) nincs H2, az alcímeket egy szinttel feljebb
+// emeljük (H3 -> H2, H4 -> H3), hogy a címsor-hierarchia folytonos legyen.
+const fixHeadings = (html) =>
+  html.replace(/(<div class="prose">)([\s\S]*?)(<aside class="post-cta")/, (m, open, body, close) => {
+    const levels = [...body.matchAll(/<h([2-6])[\s>]/g)].map((x) => Number(x[1]));
+    if (!levels.length || Math.min(...levels) <= 2) return m;
+    const shift = Math.min(...levels) - 2;
+    body = body.replace(/<(\/?)h([3-6])(?=[\s>])/g, (_, slash, n) => `<${slash}h${Number(n) - shift}`);
+    return open + body + close;
+  });
+
 let changed = 0;
 for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
   const src = fs.readFileSync(file, 'utf8');
-  const out = src.replace(
+  const out = fixHeadings(src).replace(
     /\b(href|src|poster|data-src|action)="([^"]*)"/g,
     (m, attr, url) => `${attr}="${fixUrl(url, attr === 'href')}"`,
   );
@@ -44,10 +56,15 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
 // Régi Wix URL-ek -> új oldalak
 const redirects = {
   'rólam': '/rolam/',
+  about: '/rolam/',
   blank: '/sikersztorik/',
   'terms-and-conditions': '/adatkezelesi-nyilatkozat/',
   'privacy-policy': '/impresszum/',
   programs: '/',
+  // Régi Wix "kihívás" oldalak (a mentalisero.hu sitemapjéből)
+  'challenge-page/17c77167-8d6b-3fc7-a547-84f057fc3302': '/',
+  'challenge-page/7822fb49-d780-3983-be06-86551b4cfce8': '/',
+  'challenge-page/d7936895-b613-3af1-ad0c-9a29a471825a': '/',
   'blog/categories/mentalis-pillerek': '/blog/kategoria/mentalis-pillerek/',
   'post/hogyan-lett-a-mentaliserobol-mindforge': '/blog/hogyan-lett-a-mentaliserobol-mindforge/',
   'post/mentális-pillérek-1-rész-a-fókusz-ereje': '/blog/mentalis-pillerek-1-resz-a-fokusz-ereje/',
@@ -70,6 +87,9 @@ for (const [from, to] of Object.entries(redirects)) {
       `<a href="${target}">Tovább</a></body></html>`,
   );
 }
+
+// A régi Wix blog-hírcsatorna címe (/blog-feed.xml) is az RSS-t adja vissza
+fs.copyFileSync(path.join(DIST, 'rss.xml'), path.join(DIST, 'blog-feed.xml'));
 
 // Klasszikus, egyetlen /sitemap.xml (az @astrojs/sitemap index + sitemap-0 helyett)
 fs.renameSync(path.join(DIST, 'sitemap-0.xml'), path.join(DIST, 'sitemap.xml'));

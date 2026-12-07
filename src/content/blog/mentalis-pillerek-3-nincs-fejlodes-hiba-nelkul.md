@@ -4,6 +4,7 @@ description: "Hogyan engedd el a hibázástól való félelmet a pályán? Miér
 seoTitle: "Hibázástól való félelem a sportban – Mentális pillérek #3"
 date: 2026-07-20T12:12:44Z
 cover: images/blog-pillerek-3.jpg
+coverAlt: "Két teniszező kezet fog a háló fölött a mérkőzés után"
 category: mentalis-pillerek
 ---
 
